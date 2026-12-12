@@ -1,0 +1,6 @@
+.cursor{position:fixed;top:0;left:0;z-index:90;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--maroon);pointer-events:none;display:none;place-items:center;transition:width .4s var(--ease-out),height .4s var(--ease-out),margin .4s var(--ease-out),background .3s}
+.has-cursor .cursor{display:grid}
+.cursor__label{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);opacity:0;transition:opacity .3s}
+.cursor.is-link{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(122,30,42,.18)}
+.cursor.is-view{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--maroon)}
+.cursor.is-view .cursor__label{opacity:1}

@@ -1,0 +1,10 @@
+.sponsors{padding:130px 0;background:var(--paper);text-align:center}
+.sponsors .eyebrow{color:var(--maroon)}
+.sponsors h2{margin:12px 0 56px;font-size:clamp(2.4rem,5vw,4rem)}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:center}
+.logo{background:#fff;border-radius:24px;height:190px;display:grid;place-items:center;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.06);transition:transform .6s var(--ease-out),box-shadow .6s var(--ease-out);overflow:hidden}
+.logo:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.1)}
+.logo img{max-height:100%;object-fit:contain}
+.logo.pale img{filter:grayscale(1) brightness(.55) contrast(10)}
+.logo.crop{padding:0;position:relative}
+.logo.crop img{position:absolute;top:50%;left:50%;height:360px;width:360px;max-width:none;max-height:none;transform:translate(-50%,-50%)}

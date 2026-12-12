@@ -1,0 +1,9 @@
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .7s var(--ease-out),background .4s}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.nav.is-scrolled{background:rgba(241,233,216,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav.is-hidden{transform:translateY(-100%)}
+.brand{font-family:var(--block);font-size:1rem;letter-spacing:.02em;white-space:nowrap}
+.brand span{font-family:var(--script);color:var(--brown);font-size:1.5rem;margin-left:2px}
+.nav__links{display:flex;gap:34px;list-style:none;align-items:center}
+.nav__links a{font-weight:600;letter-spacing:.18em;font-size:.76rem;text-transform:uppercase}
+.nav__links .btn{padding:10px 24px}

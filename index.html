@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off the Couch · The Run Club</title>
+<meta name="description" content="Off the Couch, a run club in Chhatrapati Sambhajinagar. The beginning of better habits.">
+<meta name="theme-color" content="#231F1C">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Yellowtail&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+
+<!-- Motion libraries: GSAP + ScrollTrigger (scroll animations), Lenis (smooth scrolling) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/smooth-scroll.js" defer></script>
+<script src="assets/js/animations.js" defer></script>
+<script src="assets/js/loader.js" defer></script>
+<script src="assets/js/interactions.js" defer></script>
+
+<!-- Three.js for the hero objects (ES module: needs the page served over http, see README) -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="assets/js/hero3d.js"></script>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__curtain"></div>
+  <div class="loader__panel">
+    <div class="loader__top">
+      <span>The Run Club</span>
+      <span>Chhatrapati Sambhajinagar</span>
+    </div>
+    <div class="loader__mark">
+      <span class="mask"><span class="loader__block">OFF THE</span></span>
+      <span class="mask mask--script"><span class="loader__script">Couch</span></span>
+    </div>
+    <div class="loader__bottom">
+      <div class="loader__track"><span class="loader__fill"></span><span class="loader__runner"></span></div>
+      <span class="loader__count"><span id="loaderCount">0</span>%</span>
+    </div>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#top" class="brand" data-scroll>OFF THE <span>Couch</span></a>
+    <ul class="nav__links">
+      <li><a href="#why" data-scroll class="roll"><span data-text="Why">Why</span></a></li>
+      <li><a href="#moments" data-scroll class="roll"><span data-text="Moments">Moments</span></a></li>
+      <li><a href="#first-run" data-scroll class="roll"><span data-text="First Run">First Run</span></a></li>
+      <li><a href="#join" data-scroll class="btn btn-maroon roll"><span data-text="Join">Join</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<header class="hero" id="top">
+  <canvas class="hero__canvas" id="hero3d" aria-hidden="true"></canvas>
+  <div class="hero__content">
+    <p class="eyebrow hero__eyebrow" data-hero>The Run Club</p>
+    <h1 class="wordmark" aria-label="Off the Couch">
+      <span class="mask"><span class="wordmark__block" data-split="chars">OFF THE</span></span>
+      <span class="mask mask--script"><span class="wordmark__script" data-hero-script>Couch</span></span>
+    </h1>
+    <p class="estd" data-hero>ESTD 2026</p>
+    <p class="tagline"><span class="mask"><span data-hero-line>The beginning of better habits</span></span></p>
+    <div class="hero__cta" data-hero>
+      <a href="#first-run" data-scroll class="btn btn-maroon roll"><span data-text="See the first run">See the first run</span></a>
+      <a href="#join" data-scroll class="btn btn-outline roll"><span data-text="Join the club">Join the club</span></a>
+    </div>
+  </div>
+  <div class="hero__meta wrap" data-hero>
+    <span>Chhatrapati Sambhajinagar</span>
+    <span class="hero__scroll"><i></i>Scroll</span>
+    <span>First run · 26.12</span>
+  </div>
+</header>
+
+<div class="marquee olive" aria-hidden="true">
+  <div class="marquee__track">
+    <span>No excuses</span><span>Just show up</span><span>Move together</span><span>One more km</span>
+    <span>No excuses</span><span>Just show up</span><span>Move together</span><span>One more km</span>
+  </div>
+</div>
+
+<!-- MANIFESTO: photo grows out from between the words as you scroll -->
+<section class="manifesto" id="manifesto">
+  <div class="manifesto__stage">
+    <div class="manifesto__media">
+      <img src="assets/images/photos/pack-motion-blur.jpg" alt="A pack of runners blurred in motion">
+    </div>
+    <h2 class="manifesto__words" aria-label="Come for the run, stay for the people">
+      <span class="manifesto__left">Come for</span>
+      <span class="manifesto__right">the run</span>
+    </h2>
+    <p class="manifesto__caption">Stay for <em>the people.</em></p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">01 / Why we exist</p>
+      <h2 data-split="words">Fitness is better shared</h2>
+      <p class="lede" data-reveal>Fitness is easier, and a lot more fun, when it’s shared.</p>
+    </div>
+    <div class="bibs">
+      <article class="bib" style="--c:var(--lime)" data-bib>
+        <i class="pin"></i><i class="pin"></i><i class="pin"></i><i class="pin"></i>
+        <span class="bib__tag">Off the Couch · 2026</span>
+        <div class="bib__num">01</div>
+        <h3>Community</h3>
+        <p>Meet people who move. Get to know each other, and your city, one run at a time.</p>
+      </article>
+      <article class="bib" style="--c:var(--orange)" data-bib>
+        <i class="pin"></i><i class="pin"></i><i class="pin"></i><i class="pin"></i>
+        <span class="bib__tag">Off the Couch · 2026</span>
+        <div class="bib__num">02</div>
+        <h3>Out of the bubble</h3>
+        <p>Step beyond your comfort zone, your routine and your four walls.</p>
+      </article>
+      <article class="bib" style="--c:var(--rose)" data-bib>
+        <i class="pin"></i><i class="pin"></i><i class="pin"></i><i class="pin"></i>
+        <span class="bib__tag">Off the Couch · 2026</span>
+        <div class="bib__num">03</div>
+        <h3>Ask anything</h3>
+        <p>Friendly fitness guidance for every level. Shoes, plans, form, food. No judgement.</p>
+      </article>
+      <article class="bib" style="--c:var(--brown)" data-bib>
+        <i class="pin"></i><i class="pin"></i><i class="pin"></i><i class="pin"></i>
+        <span class="bib__tag">Off the Couch · 2026</span>
+        <div class="bib__num">04</div>
+        <h3>Fun, food &amp; coffee</h3>
+        <p>Move together, then refuel together with healthy food and good coffee.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE: words fill in as you scroll -->
+<section class="quote">
+  <blockquote class="quote__text" data-fill>“The couch will wait. The sunrise won’t.”</blockquote>
+  <button class="btn btn-outline roll" id="push"><span data-text="Need a push?">Need a push?</span></button>
+  <!-- PLACEHOLDER: motivational lines shown by the button are invented -->
+  <p class="push-line" id="pushLine" aria-live="polite"></p>
+</section>
+
+<!-- MOMENTS: horizontal scroll gallery -->
+<section class="moments" id="moments">
+  <div class="moments__pin">
+    <div class="moments__head wrap">
+      <p class="eyebrow">02 / Moments</p>
+      <h2 data-split="words">People in motion</h2>
+    </div>
+    <div class="moments__track">
+      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/pack-motion-blur.jpg" alt="A pack of runners blurred in motion" loading="lazy"></div><figcaption><span>01</span>Find your pace</figcaption></figure>
+      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/runners-aerial-road.jpg" alt="Four runners seen from above on a road" loading="lazy"></div><figcaption><span>02</span>Move together</figcaption></figure>
+      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/track-sunrise-bw.jpg" alt="Runners on a track before sunrise, black and white" loading="lazy"></div><figcaption><span>03</span>Rise early</figcaption></figure>
+      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/runner-stretching-track.jpg" alt="A runner stretching on a red track" loading="lazy"></div><figcaption><span>04</span>Warm up right</figcaption></figure>
+      <figure class="tile" data-cursor="View"><div class="tile__img"><img class="lazy" src="assets/images/photos/silhouettes-motion.jpg" alt="Running silhouettes fading into motion" loading="lazy"></div><figcaption><span>05</span>Every step counts</figcaption></figure>
+      <figure class="tile tile--fuel">
+        <div class="tile__img">
+          <svg viewBox="0 0 200 140" aria-hidden="true"><path d="M20 70h90a45 45 0 01-90 0z" fill="#F8F6F2"/><circle cx="45" cy="62" r="13" fill="#9BB05A"/><circle cx="65" cy="54" r="15" fill="#D9573C"/><circle cx="87" cy="62" r="12" fill="#9BB05A"/><path d="M130 60h34v28a17 17 0 01-34 0z" fill="#F8F6F2"/><path d="M164 66a10 10 0 010 20" stroke="#F8F6F2" stroke-width="6" fill="none"/><path d="M142 50c-4-6 4-10 0-16M152 50c-4-6 4-10 0-16" stroke="#F8F6F2" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <figcaption><span>06</span>Healthy fuel</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="marquee brown reverse" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Come for the run</span><span>Stay for the people</span><span>Walk</span><span>Jog</span><span>Run</span>
+    <span>Come for the run</span><span>Stay for the people</span><span>Walk</span><span>Jog</span><span>Run</span>
+  </div>
+</div>
+
+<!-- FIRST RUN -->
+<section class="first" id="first-run">
+  <div class="first__bg" data-parallax><img src="assets/images/photos/runners-aerial-road.jpg" alt="" loading="lazy"></div>
+  <svg class="first__lanes" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 320 C 300 320, 500 80, 1220 80"/><path d="M-20 350 C 300 350, 520 110, 1220 110"/><path d="M-20 380 C 300 380, 540 140, 1220 140"/>
+  </svg>
+  <div class="wrap">
+    <div class="event" data-reveal>
+      <div class="event__row">
+        <p class="eyebrow">03 / The first run</p>
+        <p class="event__bibno">No. 2612</p>
+      </div>
+      <h2 class="event__title" data-split="chars">Runnect</h2>
+      <p class="when">Sat 26 Dec · 6:00 AM</p>
+      <div class="countdown" id="countdown" aria-label="Time until the first run">
+        <div><b data-cd="d">00</b><span>Days</span></div>
+        <div><b data-cd="h">00</b><span>Hours</span></div>
+        <div><b data-cd="m">00</b><span>Min</span></div>
+        <div><b data-cd="s">00</b><span>Sec</span></div>
+      </div>
+      <p>Chhatrapati Sambhajinagar · Meeting point: to be announced</p>
+      <p>Slow pace, good company. All paces welcome.</p>
+      <div class="paces" role="group" aria-label="Choose a pace">
+        <button class="btn pace" data-pace="walk">Walk</button>
+        <button class="btn pace" data-pace="jog">Jog</button>
+        <button class="btn pace" data-pace="run">Run</button>
+      </div>
+      <p class="pace-info" id="paceInfo" aria-live="polite">Pick your pace to see what to expect.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="wrap join__grid">
+    <div>
+      <p class="eyebrow">04 / Join</p>
+      <h2 data-split="words">Join the club</h2>
+      <!-- PLACEHOLDER copy: intro line and form are invented; the form is not connected to anything yet -->
+      <p class="lede placeholder" data-reveal>No fees, no pressure, no fitness level required. Drop your details and we’ll share the meeting point before the first run.</p>
+      <form id="joinForm" class="placeholder" data-reveal>
+        <div class="field"><input id="name" name="name" required placeholder=" "><label for="name">Name</label></div>
+        <div class="field"><input id="phone" name="phone" type="tel" required placeholder=" "><label for="phone">WhatsApp number</label></div>
+        <div class="field field--select"><select id="pace" name="pace"><option>Walk</option><option>Jog</option><option>Run</option><option>Not sure yet</option></select><label for="pace">Your pace</label></div>
+        <button type="submit" class="btn btn-maroon roll"><span data-text="Count me in">Count me in</span></button>
+        <p class="form-note">We’ll only use this to share run updates.</p>
+      </form>
+      <div class="thanks" id="thanks">You’re in! See you at sunrise. We’ll message you the meeting point soon.</div>
+    </div>
+    <div class="join__media" data-reveal="clip"><img src="assets/images/photos/runner-stretching-track.jpg" alt="Runner stretching on a track" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section class="sponsors">
+  <div class="wrap">
+    <!-- PLACEHOLDER heading: section title is invented -->
+    <p class="eyebrow">With thanks to</p>
+    <h2 data-split="words">Our partners</h2>
+    <div class="logos">
+      <div class="logo crop pale" data-logo><img src="assets/images/sponsors/no-meat-naan.jpg" alt="No Meat Naan, coffee shop, bakery and pâtisserie" loading="lazy"></div>
+      <div class="logo crop" data-logo><img src="assets/images/sponsors/nutrition-depot.jpg" alt="Nutrition Depot" loading="lazy"></div>
+      <div class="logo" data-logo><img src="assets/images/sponsors/kulture-fitness.jpg" alt="Kulture Fitness Club" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__row">
+      <p>The Run Club · Chhatrapati Sambhajinagar · ESTD 2026</p>
+      <!-- PLACEHOLDER: add real Instagram / contact links -->
+      <p class="placeholder">Instagram · WhatsApp · hello@example.com</p>
+      <a href="#top" data-scroll class="roll footer__top"><span data-text="Back to top ↑">Back to top ↑</span></a>
+    </div>
+    <div class="footer__mark" aria-hidden="true">
+      <span class="footer__block">OFF THE</span>
+      <span class="footer__script">Couch</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

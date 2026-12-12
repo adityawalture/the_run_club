@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-12T09:48:23.056Z",
+        "reason": "Claude: index.html has no inline styles; type sizes live in assets/css (h2 clamp up to 6rem, hero wordmark up to 9.5rem/13rem vs 1rem body), so the hierarchy is strongly stepped"
+      }
+    ]
+  }
+}

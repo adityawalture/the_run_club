@@ -1,0 +1,18 @@
+/* .placeholder marks invented copy in the HTML; it has no visual style */
+
+/* Masks used for "rise from below" text reveals */
+.mask{display:block;overflow:hidden;padding-bottom:.06em}
+.mask--script{overflow:visible}
+.word,.char{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.word__inner,.char__inner{display:inline-block;will-change:transform}
+
+/* Hidden start states only apply when JS + GSAP are running (html.anim) */
+.anim [data-reveal]:not([data-reveal="clip"]),
+.anim [data-hero],
+.anim [data-bib],
+.anim [data-logo]{opacity:0}
+.anim [data-reveal="clip"]{clip-path:inset(100% 0 0 0)}
+
+/* Lazy images fade in once decoded */
+.js img.lazy{opacity:0;transition:opacity 1s var(--ease-out)}
+.js img.lazy.is-loaded{opacity:1}

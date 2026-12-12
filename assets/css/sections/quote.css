@@ -1,0 +1,5 @@
+.quote{background:var(--maroon);color:var(--paper);text-align:center;padding:160px 24px;position:relative}
+.quote__text{font-family:var(--serif);font-style:italic;font-size:clamp(2.4rem,6vw,5.4rem);line-height:1.1;max-width:1100px;margin:0 auto 52px}
+.quote__text .fill-word{display:inline-block;opacity:.18;will-change:opacity}
+html:not(.anim) .quote__text .fill-word{opacity:1}
+.push-line{min-height:1.6em;margin-top:22px;font-style:italic;opacity:.9}

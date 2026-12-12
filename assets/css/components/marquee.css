@@ -1,0 +1,10 @@
+.marquee{overflow:hidden;white-space:nowrap;color:var(--paper);padding:20px 0;position:relative;z-index:2}
+.marquee.olive{background:var(--olive)}
+.marquee.brown{background:var(--brown)}
+.marquee__track{display:inline-flex;will-change:transform}
+.marquee span{font-family:var(--display);font-size:clamp(1.8rem,4vw,3.2rem);text-transform:uppercase;letter-spacing:.04em;padding:0 28px;display:inline-flex;align-items:center;gap:56px}
+.marquee span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--orange)}
+/* CSS fallback when GSAP is unavailable */
+html:not(.anim) .marquee__track{animation:marquee 32s linear infinite}
+html:not(.anim) .marquee.reverse .marquee__track{animation-direction:reverse}
+@keyframes marquee{to{transform:translateX(-50%)}}
