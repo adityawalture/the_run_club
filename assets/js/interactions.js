@@ -1,7 +1,7 @@
 // Small interactive pieces: countdown, pace picker, "Need a push?", join form.
 (function () {
-  // Countdown to the first run (Sat 26 Dec 2026, 6:00 AM IST)
-  const runDate = new Date('2026-12-26T06:00:00+05:30').getTime();
+  // Countdown to the first run (Sun 27 Dec 2026, 5:20 AM IST)
+  const runDate = new Date('2026-12-27T05:20:00+05:30').getTime();
   const cd = {};
   document.querySelectorAll('[data-cd]').forEach(el => { cd[el.dataset.cd] = el; });
   const pad = n => String(n).padStart(2, '0');
@@ -18,9 +18,9 @@
 
   // Pace selector (PLACEHOLDER descriptions: invented, edit to match the real plan)
   const paces = {
-    walk: "Walk: a brisk 3 km loop with chat the whole way. Perfect if you're just getting off the couch.",
-    jog:  "Jog: an easy 5 km at conversation pace. Nobody gets left behind.",
-    run:  "Run: 5 to 8 km at a steady pace, with a regroup at the end for coffee."
+    meet:    "Meet: show up at No Meat Naan, say hi and find your people. No one is a stranger for long.",
+    move:    "Move: walk, jog or run at your own pace. Nobody gets left behind.",
+    hangout: "Hangout: stay on after for coffee and chat. The best part of the morning."
   };
   const paceInfo = document.getElementById('paceInfo');
   document.querySelectorAll('.pace').forEach(b => b.addEventListener('click', () => {

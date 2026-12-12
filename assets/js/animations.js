@@ -110,12 +110,15 @@
   });
   $$('[data-reveal="clip"]').forEach(el => {
     const img = $('img', el);
-    gsap.to(el, {
-      clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'expo.inOut',
-      scrollTrigger: { trigger: el, start: 'top 80%' }
+    // the window opens with the scroll itself, so it is never caught half-drawn
+    // keep the clip's corner radius equal to the element's own, so the top corners stay as round as the bottom ones
+    const r = getComputedStyle(el).borderTopLeftRadius;
+    gsap.fromTo(el, { clipPath: `inset(14% 12% 14% 12% round ${r})` }, {
+      clipPath: `inset(0% 0% 0% 0% round ${r})`, ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 35%', scrub: .6 }
     });
-    if (img) gsap.fromTo(img, { scale: 1.25, yPercent: -6 }, {
-      scale: 1, yPercent: 6, ease: 'none',
+    if (img) gsap.fromTo(img, { scale: 1.22, yPercent: -6 }, {
+      scale: 1.16, yPercent: 6, ease: 'none',
       scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true }
     });
   });
@@ -200,14 +203,10 @@
     onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'expo.out', stagger: .1 })
   });
 
-  // ---- Footer wordmark rises in ---------------------------------------------
-  gsap.from('.footer__block', {
-    yPercent: 60, opacity: 0, duration: 1.4, ease: 'expo.out',
-    scrollTrigger: { trigger: '.footer__mark', start: 'top 95%' }
-  });
-  gsap.fromTo('.footer__script',
-    { clipPath: 'inset(-30% 100% -30% -10%)' },
-    { clipPath: 'inset(-30% -10% -30% -10%)', duration: 1.6, ease: 'power3.inOut', delay: .2,
+  // ---- Footer logo rises in and wipes open -----------------------------------
+  gsap.fromTo('.footer__logo',
+    { yPercent: 30, opacity: 0, clipPath: 'inset(0% 100% 0% 0%)' },
+    { yPercent: 0, opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.out',
       scrollTrigger: { trigger: '.footer__mark', start: 'top 95%' } });
 
   // ---- Marquees: speed up with scroll velocity, flip with direction ---------

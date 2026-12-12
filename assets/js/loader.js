@@ -31,7 +31,7 @@
   setTimeout(() => { pageLoaded = true; }, 4500); // never hang on a slow asset
 
   if (useGsap) {
-    gsap.from(loader.querySelectorAll('.loader__block, .loader__script'), {
+    gsap.from(loader.querySelectorAll('.loader__logo'), {
       yPercent: 110, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12, delay: .1
     });
   }
@@ -59,7 +59,7 @@
       return;
     }
     gsap.timeline({ onComplete: release })
-      .to(loader.querySelectorAll('.loader__block, .loader__script'), { yPercent: -110, duration: .7, ease: 'expo.in', stagger: .06 })
+      .to(loader.querySelectorAll('.loader__logo'), { yPercent: -110, duration: .7, ease: 'expo.in', stagger: .06 })
       .to(loader.querySelectorAll('.loader__top, .loader__bottom'), { opacity: 0, duration: .4 }, '<')
       .to(loader.querySelector('.loader__panel'), { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '-=.15')
       .to(loader.querySelector('.loader__curtain'), { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '<.14')

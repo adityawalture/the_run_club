@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Off the Couch · The Run Club</title>
-<meta name="description" content="Off the Couch, a run club in Chhatrapati Sambhajinagar. The beginning of better habits.">
+<title>OFF THE COUCH · Run Club</title>
+<meta name="description" content="OFF THE COUCH, a run club in Chhatrapati Sambhajinagar. The beginning of better habits.">
 <meta name="theme-color" content="#231F1C">
+<link rel="icon" type="image/png" href="assets/images/brand/logo.png">
+<meta property="og:title" content="OFF THE COUCH · Run Club">
+<meta property="og:image" content="assets/images/brand/logo.png">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,8 +44,7 @@
       <span>Chhatrapati Sambhajinagar</span>
     </div>
     <div class="loader__mark">
-      <span class="mask"><span class="loader__block">OFF THE</span></span>
-      <span class="mask mask--script"><span class="loader__script">Couch</span></span>
+      <span class="mask"><img class="loader__logo" src="assets/images/brand/logo-light.png" alt="OFF THE COUCH" width="713" height="215"></span>
     </div>
     <div class="loader__bottom">
       <div class="loader__track"><span class="loader__fill"></span><span class="loader__runner"></span></div>
@@ -56,7 +58,7 @@
 <!-- NAV -->
 <nav class="nav" id="nav">
   <div class="wrap nav__inner">
-    <a href="#top" class="brand" data-scroll>OFF THE <span>Couch</span></a>
+    <a href="#top" class="brand" data-scroll aria-label="OFF THE COUCH, back to top"><img src="assets/images/brand/logo.png" alt="OFF THE COUCH" width="713" height="215"></a>
     <ul class="nav__links">
       <li><a href="#why" data-scroll class="roll"><span data-text="Why">Why</span></a></li>
       <li><a href="#moments" data-scroll class="roll"><span data-text="Moments">Moments</span></a></li>
@@ -72,7 +74,7 @@
   <canvas class="hero__canvas" id="hero3d" aria-hidden="true"></canvas>
   <div class="hero__content">
     <p class="eyebrow hero__eyebrow" data-hero>The Run Club</p>
-    <h1 class="wordmark" aria-label="Off the Couch">
+    <h1 class="wordmark" aria-label="OFF THE COUCH">
       <span class="mask"><span class="wordmark__block" data-split="chars">OFF THE</span></span>
       <span class="mask mask--script"><span class="wordmark__script" data-hero-script>Couch</span></span>
     </h1>
@@ -122,28 +124,28 @@
     <div class="bibs">
       <article class="bib" style="--c:var(--lime)" data-bib>
         <i class="pin"></i><i class="pin"></i><i class="pin"></i><i class="pin"></i>
-        <span class="bib__tag">Off the Couch · 2026</span>
+        <span class="bib__tag">OFF THE COUCH · 2026</span>
         <div class="bib__num">01</div>
         <h3>Community</h3>
         <p>Meet people who move. Get to know each other, and your city, one run at a time.</p>
       </article>
       <article class="bib" style="--c:var(--orange)" data-bib>
         <i class="pin"></i><i class="pin"></i><i class="pin"></i><i class="pin"></i>
-        <span class="bib__tag">Off the Couch · 2026</span>
+        <span class="bib__tag">OFF THE COUCH · 2026</span>
         <div class="bib__num">02</div>
         <h3>Out of the bubble</h3>
         <p>Step beyond your comfort zone, your routine and your four walls.</p>
       </article>
       <article class="bib" style="--c:var(--rose)" data-bib>
         <i class="pin"></i><i class="pin"></i><i class="pin"></i><i class="pin"></i>
-        <span class="bib__tag">Off the Couch · 2026</span>
+        <span class="bib__tag">OFF THE COUCH · 2026</span>
         <div class="bib__num">03</div>
         <h3>Ask anything</h3>
         <p>Friendly fitness guidance for every level. Shoes, plans, form, food. No judgement.</p>
       </article>
       <article class="bib" style="--c:var(--brown)" data-bib>
         <i class="pin"></i><i class="pin"></i><i class="pin"></i><i class="pin"></i>
-        <span class="bib__tag">Off the Couch · 2026</span>
+        <span class="bib__tag">OFF THE COUCH · 2026</span>
         <div class="bib__num">04</div>
         <h3>Fun, food &amp; coffee</h3>
         <p>Move together, then refuel together with healthy food and good coffee.</p>
@@ -200,24 +202,23 @@
     <div class="event" data-reveal>
       <div class="event__row">
         <p class="eyebrow">03 / The first run</p>
-        <p class="event__bibno">No. 2612</p>
       </div>
       <h2 class="event__title" data-split="chars">Runnect</h2>
-      <p class="when">Sat 26 Dec · 6:00 AM</p>
+      <p class="when">Sun 27 Dec · 5:20 AM</p>
       <div class="countdown" id="countdown" aria-label="Time until the first run">
         <div><b data-cd="d">00</b><span>Days</span></div>
         <div><b data-cd="h">00</b><span>Hours</span></div>
         <div><b data-cd="m">00</b><span>Min</span></div>
         <div><b data-cd="s">00</b><span>Sec</span></div>
       </div>
-      <p>Chhatrapati Sambhajinagar · Meeting point: to be announced</p>
+      <p>Chhatrapati Sambhajinagar · Meeting point: No Meat Naan</p>
       <p>Slow pace, good company. All paces welcome.</p>
-      <div class="paces" role="group" aria-label="Choose a pace">
-        <button class="btn pace" data-pace="walk">Walk</button>
-        <button class="btn pace" data-pace="jog">Jog</button>
-        <button class="btn pace" data-pace="run">Run</button>
+      <div class="paces" role="group" aria-label="Choose what to expect">
+        <button class="btn pace" data-pace="meet">Meet</button>
+        <button class="btn pace" data-pace="move">Move</button>
+        <button class="btn pace" data-pace="hangout">Hangout</button>
       </div>
-      <p class="pace-info" id="paceInfo" aria-live="polite">Pick your pace to see what to expect.</p>
+      <p class="pace-info" id="paceInfo" aria-live="polite">Pick one to see what to expect.</p>
     </div>
   </div>
 </section>
@@ -261,14 +262,13 @@
 <footer class="footer">
   <div class="wrap">
     <div class="footer__row">
-      <p>The Run Club · Chhatrapati Sambhajinagar · ESTD 2026</p>
+      <p>OFF THE COUCH · Run Club · Chhatrapati Sambhajinagar · ESTD 2026</p>
       <!-- PLACEHOLDER: add real Instagram / contact links -->
       <p class="placeholder">Instagram · WhatsApp · hello@example.com</p>
       <a href="#top" data-scroll class="roll footer__top"><span data-text="Back to top ↑">Back to top ↑</span></a>
     </div>
     <div class="footer__mark" aria-hidden="true">
-      <span class="footer__block">OFF THE</span>
-      <span class="footer__script">Couch</span>
+      <img class="footer__logo" src="assets/images/brand/logo-light.png" alt="" width="713" height="215" loading="lazy">
     </div>
   </div>
 </footer>

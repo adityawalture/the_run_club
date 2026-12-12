@@ -13,6 +13,7 @@
 /* Tablets and phones */
 @media (max-width:860px){
   :root{--nav-h:64px;--radius:22px}
+  .brand img{height:36px}
   .wrap{padding:0 22px}
   .nav__links li:not(:last-child){display:none}
   .section-head{margin-bottom:44px}
@@ -22,6 +23,7 @@
   .sponsors{padding:96px 0}
   .join__grid{grid-template-columns:1fr}
   .join__media{aspect-ratio:4/3;order:-1}
+  .join{padding-top:48px}
   .logos{grid-template-columns:1fr;gap:18px}
   .logo{height:160px}
   .hero__meta span:first-child,.hero__meta span:last-child{display:none}

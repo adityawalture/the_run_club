@@ -11,7 +11,7 @@
 .anim [data-hero],
 .anim [data-bib],
 .anim [data-logo]{opacity:0}
-.anim [data-reveal="clip"]{clip-path:inset(100% 0 0 0)}
+.anim [data-reveal="clip"]{clip-path:inset(14% 12% 14% 12% round var(--radius))}
 
 /* Lazy images fade in once decoded */
 .js img.lazy{opacity:0;transition:opacity 1s var(--ease-out)}

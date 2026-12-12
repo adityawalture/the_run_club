@@ -1,6 +1,5 @@
 .footer{background:var(--ink);color:var(--cream);padding:70px 0 0;overflow:hidden}
 .footer__row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:.85rem;opacity:.75;padding-bottom:40px;border-bottom:1px solid rgba(241,233,216,.12)}
 .footer__top{font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem}
-.footer__mark{text-align:center;line-height:.85;padding:40px 0 .18em;user-select:none}
-.footer__block{display:block;font-family:var(--block);font-size:clamp(3rem,13vw,13rem);color:var(--cream)}
-.footer__script{display:block;font-family:var(--script);color:var(--orange);font-size:clamp(4rem,17vw,17rem);margin-top:-.42em}
+.footer__mark{padding:48px 0 40px;user-select:none}
+.footer__logo{display:block;margin:0 auto;width:min(1100px,92%);height:auto}

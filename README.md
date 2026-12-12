@@ -1,4 +1,4 @@
-# Off the Couch · The Run Club — landing page
+# OFF THE COUCH · Run Club — landing page
 
 Static landing page: plain HTML, CSS and JavaScript, with no build step. Motion libraries load from a CDN:
 GSAP + ScrollTrigger (scroll animations), Lenis (smooth scrolling) and Three.js (hero 3D objects).
@@ -32,9 +32,11 @@ theraceclub/
 │   │   ├── hero3d.js           Three.js kettlebell, stopwatch, bottle, dumbbell
 │   │   └── interactions.js     countdown, pace picker, "Need a push?", join form
 │   └── images/
+│       ├── brand/              logo.png (for light backgrounds), logo-light.png (for dark)
 │       ├── photos/             section backgrounds and gallery photos
 │       └── sponsors/           partner logos
 └── design/
+    ├── logo-original.png       the source logo artwork
     └── screenshots/            reference screenshots (not used by the page)
 ```
 
